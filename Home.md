@@ -4,7 +4,7 @@ This SDK work for Special BLE device designed by [iwown team](http://api6.iwown.
 ### Quick Start
 
 * Use CocoaPods 
-`Pod install `
+`pod 'BLE3Framework', '~> 5.0.2'`
 
 * OR
  Find the file named *BLEMidAutumn.framework*
