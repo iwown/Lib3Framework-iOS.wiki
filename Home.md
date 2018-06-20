@@ -8,3 +8,4 @@ This SDK work for Special BLE device designed by [iwown team](http://api6.iwown.
 
 * OR
  Find the file named *BLEMidAutumn.framework*
+![Find Framework](http://api6.iwown.com/1.png)
