@@ -7,6 +7,17 @@ This SDK work for Special BLE device designed by [iwown team](http://api6.iwown.
 `pod 'BLE3Framework', '~> 5.0.2'`
 
 * OR
- Find the file named *BLEMidAutumn.framework*
+ Find the file named *BLEMidAutumn.framework*, drag into your project folder.
 
 ![Find Framework](http://wechat.iwown.com/html/sdkdocs/sdk5_img/findSDK.png)
+
+### Used With Device 
+
+* Initinal with MidAutumn
+
+```
+        self.bleAutumn = [BLEAutumn midAutumn:BLEProtocol_Any];
+        self.bleAutumn.discoverDelegate = self;
+        self.bleAutumn.connectDelegate = self;
+```
+Note this BLE Protocol_Any, which means that the protocol type is not specified. MidAutumn will automatically identify the protocol type based on the service uuid of different devices after the device is connected. Of course, if you explicitly know the protocol type of your device, you can also specify it, which can save MidAutumn a little time
