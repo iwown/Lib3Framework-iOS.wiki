@@ -20,4 +20,7 @@ This SDK work for Special BLE device designed by [iwown team](http://api6.iwown.
         self.bleAutumn.discoverDelegate = self;
         self.bleAutumn.connectDelegate = self;
 ```
-Note this BLE Protocol_Any, which means that the protocol type is not specified. MidAutumn will automatically identify the protocol type based on the service uuid of different devices after the device is connected. Of course, if you explicitly know the protocol type of your device, you can also specify it, which can save MidAutumn a little time
+Note this *BLEProtocol_Any*, which means that the protocol type is not specified. MidAutumn will automatically identify the protocol type based on the service uuid of different devices after the device is connected. Of course, if you explicitly know the protocol type of your device, you can also specify it, which can save MidAutumn a little time
+
+* Search Device & Stop
+Use *[self.bleAutumn startScan];* for search devices which in broadcast state, get the devices in callback methods *\- (void)solsticeDidDiscoverDeviceWithMAC:(ZRBlePeripheral \*)iwDevice* You can also specify a search duration, which is 10 seconds without specifying  
