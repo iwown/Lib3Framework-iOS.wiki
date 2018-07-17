@@ -28,7 +28,7 @@ This SDK work for Special BLE device designed by [iwown team](http://api6.iwown.
         self.bleAutumn.discoverDelegate = self;
         self.bleAutumn.connectDelegate = self;
 ```
-Note this *BLEProtocol_Any*, which means that the protocol type is not specified. MidAutumn will automatically identify the protocol type based on the service uuid of different devices after the device is connected. Of course, if you explicitly know the protocol type of your device, you can also specify it, which can save MidAutumn a little time
+Note this *BLEProtocol_Any*, which means that the protocol type is not specified. MidAutumn will automatically identify the protocol type based on the service uuid of different devices after the device is connected. Of course, if you explicitly know the protocol type of your device, you can also specify it, which can save MidAutumn a little time.
 
 * Search Device & Stop
 
@@ -41,4 +41,69 @@ Reconnect can use method *[self.bleAutumn reConnectDevice]*
 
 * Handshake
 
-After the connection is established, the SDK needs to handshake with the device to ensure that the communication can proceed smoothly.
+After the connection is established, the SDK needs to handshake with the device to ensure that the communication can proceed smoothly. This process is done automatically by the SDK.
+
+* Read Device Infomation 
+
+Before exchanging data with the device, you definitely want to know some information about the device, more than the information obtained from the ad package, like mac address, device model (product serial number) and  more. You are advised to do something in the callback method `- (void)readRequiredInfoAfterConnect`, such as *[self.bleSolstice readDeviceInfo]* . Soon got the response in method *\- (void)readResponseFromDevice:*
+
+* Sync Data 
+
+The fastest way to get data is:
+
+`[[BLEShareInstance shareInstance].bleSolstice startSpecialData:SD_TYPE_DATA_SUMMARY];`
+
+Then you might got the data by the *\- (void)updateNormalHealthData:(ZRHealthData \*)zrhData* method.
+
+But the data you want is usually not just these, it will definitely be divided into sports, heart rate, sleep, etc. And the data is not just today, it may be within 1 week. You need to put some effort into the code.
+
+Use `- (void)getDataStoreDate;` got data infomation in *\- (void)updateNormalHealthDataInfo:(ZRDataInfo \*)zrDInfo*. Then use `- (void)startSpecialData:(SD_TYPE)sdType withDate:(NSDate *)date startSeq:(NSInteger)startSeq endSeq:(NSInteger)endSeq;` method to send cmd for detail data you want, for details on this part, you can see how the Demo app does it.
+
+* Device Option Setting
+
+	*\- (void)setDeviceOption:(ZRHWOption \*)deOption;*
+	Normal method for set device option ,such as language、unit 、time formater etc.
+	
+	*\- (void)setCustomOptions:(ZRCOption \*)cOption;*
+	Used for special requirements for custom firmware.
+	
+	*\- (void)setEarPhoneDeviceOption:(ZRHWOption \*)deOption;*
+	Used for R series ear phone.
+	
+* User Info Setting
+
+	*\- (void)setPersonalInfo:(ZRPersonal \*)personalModel;*
+
+* Sports Target
+
+	*\- (void)setTargetOnceDay:(ZRTargetOnceDay \*)target;*
+	
+	*\- (void)setEHRWParam:(ZREHRWP \*)ehrwp;*
+
+* Message Push & Black lists
+
+* Sedentary * Motor Control
+
+* Clock & Schedule
+
+* Weather
+
+* Contacts
+
+* BLE Log
+
+ **声明：**蓝牙日志的解读需要ZR蓝牙协议的文档，如果你没有阅读文档的权限，身边也没有可以阅读此文档的人，那么写日志对你来说不是必要的。
+ 
+ Return a file path for BLE log, you are expected return a file path type txt. like this:
+ 
+```
+ NSString *documentsPath =[NSString stringWithFormat:@"%@/Documents", NSHomeDirectory()];
+ NSString *testPath = [documentsPath stringByAppendingPathComponent:@"BLE.txt"];
+ return testPath;
+```
+
+* Device Firmware Upgrade
+
+* Epo For Gps Watch
+
+	*\- (void)setGNSSParameter:(ZRGnssParam \*)gp;*
