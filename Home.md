@@ -13,11 +13,11 @@ This SDK work for Special BLE device designed by [iwown team](http://api6.iwown.
 
 ### Glossary
 
-**MidAutumn: **  *Instance of Class BLEAutumn. The top administrator of the SDK, instantiating the CBCenterManager, managing search, connections and bindings, holding the Solstice object*
+**MidAutumn:**  *Instance of Class BLEAutumn. The top administrator of the SDK, instantiating the CBCenterManager, managing search, connections and bindings, holding the Solstice object*
 
-**Solstice: ** *Instance of Class who implement BLESolstice protocol, there are multiple such classes in the SDK, each corresponds to a different device Bluetooth protocol*
+**Solstice:** *Instance of Class who implement BLESolstice protocol, there are multiple such classes in the SDK, each corresponds to a different device Bluetooth protocol*
 
-**BLEquinox: ** *Solstice commissioned protocol for external communications*
+**BLEquinox:** *Solstice commissioned protocol for external communications*
 
 ### Used With Device 
 
