@@ -57,7 +57,11 @@ Then you might got the data by the *\- (void)updateNormalHealthData:(ZRHealthDat
 
 But the data you want is usually not just these, it will definitely be divided into sports, heart rate, sleep, etc. And the data is not just today, it may be within 1 week. You need to put some effort into the code.
 
-Use `- (void)getDataStoreDate;` got data infomation in *\- (void)updateNormalHealthDataInfo:(ZRDataInfo \*)zrDInfo*. Then use `- (void)startSpecialData:(SD_TYPE)sdType withDate:(NSDate *)date startSeq:(NSInteger)startSeq endSeq:(NSInteger)endSeq;` method to send cmd for detail data you want, for details on this part, you can see how the Demo app does it.
+Use `- (void)getDataStoreDate;` got data infomation in *\- (void)updateNormalHealthDataInfo:(ZRDataInfo \*)zrDInfo*. Then use 
+
+`- (void)startSpecialData:(SD_TYPE)sdType withDate:(NSDate *)date startSeq:(NSInteger)startSeq endSeq:(NSInteger)endSeq;` 
+
+method to send cmd for detail data you want, for details on this part, you can see how the Demo app does it.
 
 * Device Option Setting
 
@@ -82,13 +86,47 @@ Use `- (void)getDataStoreDate;` got data infomation in *\- (void)updateNormalHea
 
 * Message Push & Black lists
 
-* Sedentary * Motor Control
+	*\- (void)pushStr:(NSString \*)str* 
+	
+	Push string to display on the bracelet.
+
+	`- (void)setMessagePush:(ZRMesgPush *)messagePush`
+	
+	Setting for BLEProtocol_colorful.
+	
+	`- (void)addSpecialList:(NSArray <ZRRoll *>*)sLists;`
+	
+	Support on BLEProtocol_watch.
+
+* Sedentary && Motor Control
+
+	*\- (void)setSedentary:(ZRSedentary \*)sedentaryModel*
+	
+	*\- (void)setMotors:(NSArray<ZRMotor \*> \*)motors*
 
 * Clock & Schedule
 
+	`- (void)setAlarmClocks:(NSArray<ZRClock *> *)clockModels andSchedules:(NSArray<ZRSchedule *> *)schedules;`
+	
+	BLEProtocol_colorful only supports this method, this method is also compatible with other types of protocols. 
+
 * Weather
+	
+ 	*\- (void)setWeather:(ZRWeather \*)weather*
+ 	
+ 	Set the weather and temperature displayed on the dial, the most common way.
+ 	
+ 	*\- (void)setWeatherUnit:(NSInteger)unit*
+ 	
+ 	Only supported by the BLEProtocol_colorful,
+	
+	*\- (void)set24Weathers:(ZR24Weather \*)weather*
+	
+	Cache time-sharing weather conditions, the device can be refreshed according to time changes, reducing the risk that the display time is too long and the weather displayed by the device is invalid.
 
 * Contacts
+
+	V7 voice bracelet features
 
 * BLE Log
 
@@ -104,6 +142,12 @@ Use `- (void)getDataStoreDate;` got data infomation in *\- (void)updateNormalHea
 
 * Device Firmware Upgrade
 
+	Different hardware devices have different implementations because of different implementation schemes. For details, please use [Iwown DFU Assistant] (https://github.com/xuezou/DFUAssistant).
+
 * Epo For Gps Watch
 
 	*\- (void)setGNSSParameter:(ZRGnssParam \*)gp;*
+	
+	This command helps the watch to quickly locate by sending assisted positioning information to the watch.
+	
+	EPO is an auxiliary positioning method of MTK. Its principle is to send GPS star map to the watch through file method. The watch relies on the analysis of the change of the star map to achieve fast and accurate positioning.
