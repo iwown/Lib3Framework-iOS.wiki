@@ -130,7 +130,7 @@ method to send cmd for detail data you want, for details on this part, you can s
 
 * BLE Log
 
- **声明:**蓝牙日志的解读需要ZR蓝牙协议的文档，如果你没有阅读文档的权限，身边也没有可以阅读此文档的人，那么写日志对你来说不是必要的。
+ **声明:** 蓝牙日志的解读需要ZR蓝牙协议的文档，如果你没有阅读文档的权限，身边也没有可以阅读此文档的人，那么写日志对你来说不是必要的。
  
  Return a file path for BLE log, you are expected return a file path type txt. like this:
  
