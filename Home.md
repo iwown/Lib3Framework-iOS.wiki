@@ -151,3 +151,7 @@ method to send cmd for detail data you want, for details on this part, you can s
 	This command helps the watch to quickly locate by sending assisted positioning information to the watch.
 	
 	EPO is an auxiliary positioning method of MTK. Its principle is to send GPS star map to the watch through file method. The watch relies on the analysis of the change of the star map to achieve fast and accurate positioning.
+
+### Thanks
+
+Thanks for your reading.
