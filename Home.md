@@ -7,7 +7,7 @@ This SDK work for Special BLE device designed by [iwown team](http://api6.iwown.
 `pod 'BLE3Framework', '~> 5.0.2'`
 
 * OR
- Find the file named **BLEMidAutumn.framework** and protobuf_lib file **Protobuf.framework.zip**, drag into your project folder.
+ Find the file named **BLEMidAutumn.framework** and protobuf_lib file **Protobuf**, drag into your project folder, Protobuf does not support ARC, please join the Compile Sources tag "-fno-objc-arc".
 
 ![Find Framework](http://wechat.iwown.com/html/sdkdocs/sdk5_img/findSDK.png)
 
