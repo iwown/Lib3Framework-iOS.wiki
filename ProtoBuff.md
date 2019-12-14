@@ -230,6 +230,20 @@
 	@property (nonatomic, assign) NSInteger wristBlightEnd;
 	```
 
+- **设置亮屏持续时长**
+
+    - (void)setDeviceOption:(ZRHWOption *)deOption;
+      
+    ```OC
+      /**
+       * Bright screen duration unit:s ; 亮屏持续时长 单位：s
+       */
+      @property (nonatomic, assign) NSUInteger bsDuration;
+
+    ```
+
+
+
 - **设置电机震动**
 
 	```OC
@@ -340,6 +354,7 @@
                  break;
              case RealTime_PPG:
              {
+             
              }
                  break;
              case RealTime_MAG:
@@ -357,7 +372,6 @@
                  break;
          }
      }
-     
      ```
      
 
