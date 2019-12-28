@@ -1,7 +1,7 @@
 # ProtoBuf协议iOS蓝牙SDK操作说明
 
 ## 接入说明
-* 1.请将Products文件夹下的**BLEMidAutumn.framework**文件拷贝到自己的project工程中，如果你的项目使用CocoaPods，也可以使用`pod 'BLE3Framework', '~> 5.3.3'`
+* 1.请将Products文件夹下的**BLEMidAutumn.framework**文件拷贝到自己的project工程中，如果你的项目使用CocoaPods，也可以使用`pod 'BLEMidAutumn', '~> 5.5.8'`
 
 * 2.添加Protobuf,在你没有使用CocoaPods时，你需要手动添加Protobuf依赖。将SDK包中的**Protobuf.zip**源码解压后拖入项目中。并在*target->Build Phases->Compile Sources*中为不支持ARC的文件添加`-fno-objc-arc`Flags。
 
