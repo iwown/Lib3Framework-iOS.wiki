@@ -4,7 +4,7 @@ This SDK work for Special BLE device designed by [iwown team](http://api6.iwown.
 ### Quick Start
 
 * Use CocoaPods 
-`pod 'BLE3Framework', '~> 5.0.2'`
+`pod 'BLEMidAutumn', '~> 5.5.8'`
 
 * OR
  Find the file named **BLEMidAutumn.framework** and protobuf_lib file **Protobuf**, drag into your project folder, Protobuf does not support ARC, please join the Compile Sources tag "-fno-objc-arc".
