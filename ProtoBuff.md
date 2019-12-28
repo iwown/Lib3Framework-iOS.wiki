@@ -230,6 +230,20 @@
 	@property (nonatomic, assign) NSInteger wristBlightEnd;
 	```
 
+- **设置亮屏持续时长**
+
+    - (void)setDeviceOption:(ZRHWOption *)deOption;
+      
+    ```OC
+      /**
+       * Bright screen duration unit:s ; 亮屏持续时长 单位：s
+       */
+      @property (nonatomic, assign) NSUInteger bsDuration;
+
+    ```
+
+
+
 - **设置电机震动**
 
 	```OC
@@ -319,6 +333,47 @@
 	    }
 	}
 	```
+    
+    - **同步实时Sensor数据**
+
+     ```OC
+     //开始同步实时数据 PS：需要什么数据，数组就加什么type
+     [[BLEShareInstance shareInstance].bleSolstice startReadRealTimeDataWithTypes:@[@(RealTime_ECG), @(RealTime_PPG)]];
+     
+     //停止同步实时数据 PS：同步数据时传什么types，停止的时候也要传什么types
+     [[BLEShareInstance shareInstance].bleSolstice stopReadRealTimeDataWithTypes:@[@(RealTime_ECG), @(RealTime_PPG)]];
+
+
+     //回调函数 
+     - (void)responseOfRealTimeSensorData:(ZRSensorDataModel *)sData {
+         switch (sData.sType) {
+             case RealTime_ECG:
+             {
+                 
+             }
+                 break;
+             case RealTime_PPG:
+             {
+             
+             }
+                 break;
+             case RealTime_MAG:
+             {
+                 
+             }
+                 break;
+            case RealTime_GYRO:
+            {
+                
+            }
+                break;
+            
+             default:
+                 break;
+         }
+     }
+     ```
+     
 
 ## **AGPS升级**
 * 仅仅支持GPS功能的设备支持AGPS升级,其他设备不支持.不同平台的设备方式不同，这里用于ProtoBuf协议的文件升级
@@ -370,3 +425,15 @@
 ## 固件升级
   - 本协议固件升级采用的是**Nordic DFU**方案，参考示例代码**DFU**模块。更多关于固件升级的详细内容可以查看[DFU Assistant](https://github.com/iwown/DFUAssistant).
 
+
+## 工具类方法
+ - ecg滤波
+ ```OC
+ /**
+  * ecg滤波
+  * @param ecgArray ECG原始数据
+  * @return 滤波之后的结果
+ */
+ + (NSArray *)filterEcgData:(NSArray *)ecgArray;
+ 
+ ```
